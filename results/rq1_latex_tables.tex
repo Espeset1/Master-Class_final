@@ -1,0 +1,181 @@
+%% ════════════════════════════════════════════════════════════════
+%% TABLE 1 — Overall model comparison
+%% ════════════════════════════════════════════════════════════════
+\begin{table}[H]
+\centering
+\caption{Test-set performance of all model variants, ranked by macro F1-score.}
+\label{tab:model_comparison}
+\begin{tabular}{l l l c c c c}
+\hline
+\textbf{Rank} & \textbf{Model} & \textbf{Variant} & \textbf{Accuracy} & \textbf{Precision\textsubscript{M}} & \textbf{Recall\textsubscript{M}} & \textbf{F1\textsubscript{M}} \\
+\hline
+1 & ExtremeBoosting & baseline & 0.472 & 0.473 & 0.359 & \textbf{0.378} \\
+2 & XGBoost & baseline & 0.469 & 0.452 & 0.357 & 0.375 \\
+3 & RandomForest & baseline & 0.480 & 0.571 & 0.346 & 0.360 \\
+4 & XGBoost & tuned & 0.465 & 0.430 & 0.349 & 0.356 \\
+5 & DecisionTree & baseline & 0.428 & 0.338 & 0.339 & 0.336 \\
+6 & LogisticRegression & baseline & 0.435 & 0.213 & 0.255 & 0.227 \\
+\hline
+\end{tabular}
+\vspace{2pt}
+\\\footnotesize\textit{Note.} Subscript M denotes macro-averaged metrics. All values rounded to three decimal places.
+\end{table}
+
+%% ════════════════════════════════════════════════════════════════
+%% TABLE 2 — Best-model hyperparameters
+%% ════════════════════════════════════════════════════════════════
+\begin{table}[H]
+\centering
+\caption{Hyperparameters of the best-performing model (tuned XGBoost).}
+\label{tab:best_params}
+\begin{tabular}{l c}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+\texttt{subsample} & 0.8 \\
+\texttt{min\_child\_weight} & 5 \\
+\texttt{max\_depth} & 5 \\
+\texttt{learning\_rate} & 0.1 \\
+\texttt{colsample\_bytree} & 0.9 \\
+\hline
+\end{tabular}
+\end{table}
+
+%% ════════════════════════════════════════════════════════════════
+%% TABLES 3–8 — Per-class precision / recall / F1 for each model
+%% ════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+\centering
+\caption{Per-class performance of Logistic Regression (baseline).}
+\label{tab:perclass_logisticregression_baseline}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{Support} \\
+\hline
+1 bidder & 0.000 & 0.000 & 0.000 & 28 \\
+2--3 bidders & 0.450 & 0.685 & 0.543 & 124 \\
+4--6 bidders & 0.402 & 0.333 & 0.365 & 99 \\
+7+ bidders & 0.000 & 0.000 & 0.000 & 20 \\
+\hline
+\textit{Macro avg} & 0.213 & 0.255 & 0.227 & 271 \\
+\textit{Accuracy} & \multicolumn{3}{c}{0.435} & 271 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-class performance of Decision Tree (baseline).}
+\label{tab:perclass_decisiontree_baseline}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{Support} \\
+\hline
+1 bidder & 0.167 & 0.214 & 0.188 & 28 \\
+2--3 bidders & 0.485 & 0.516 & 0.500 & 124 \\
+4--6 bidders & 0.519 & 0.424 & 0.467 & 99 \\
+7+ bidders & 0.182 & 0.200 & 0.190 & 20 \\
+\hline
+\textit{Macro avg} & 0.338 & 0.339 & 0.336 & 271 \\
+\textit{Accuracy} & \multicolumn{3}{c}{0.428} & 271 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-class performance of Random Forest (baseline).}
+\label{tab:perclass_randomforest_baseline}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{Support} \\
+\hline
+1 bidder & 0.312 & 0.179 & 0.227 & 28 \\
+2--3 bidders & 0.515 & 0.548 & 0.531 & 124 \\
+4--6 bidders & 0.455 & 0.556 & 0.500 & 99 \\
+7+ bidders & 1.000 & 0.100 & 0.182 & 20 \\
+\hline
+\textit{Macro avg} & 0.571 & 0.346 & 0.360 & 271 \\
+\textit{Accuracy} & \multicolumn{3}{c}{0.480} & 271 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-class performance of XGBoost (baseline).}
+\label{tab:perclass_xgboost_baseline}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{Support} \\
+\hline
+1 bidder & 0.353 & 0.214 & 0.267 & 28 \\
+2--3 bidders & 0.512 & 0.500 & 0.506 & 124 \\
+4--6 bidders & 0.441 & 0.566 & 0.496 & 99 \\
+7+ bidders & 0.500 & 0.150 & 0.231 & 20 \\
+\hline
+\textit{Macro avg} & 0.452 & 0.357 & 0.375 & 271 \\
+\textit{Accuracy} & \multicolumn{3}{c}{0.469} & 271 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-class performance of ExtremeBoosting (baseline).}
+\label{tab:perclass_extremeboosting_baseline}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{Support} \\
+\hline
+1 bidder & 0.333 & 0.214 & 0.261 & 28 \\
+2--3 bidders & 0.520 & 0.516 & 0.518 & 124 \\
+4--6 bidders & 0.440 & 0.556 & 0.491 & 99 \\
+7+ bidders & 0.600 & 0.150 & 0.240 & 20 \\
+\hline
+\textit{Macro avg} & 0.473 & 0.359 & 0.378 & 271 \\
+\textit{Accuracy} & \multicolumn{3}{c}{0.472} & 271 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-class performance of XGBoost (tuned).}
+\label{tab:perclass_xgboost_tuned}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} & \textbf{Support} \\
+\hline
+1 bidder & 0.353 & 0.214 & 0.267 & 28 \\
+2--3 bidders & 0.535 & 0.435 & 0.480 & 124 \\
+4--6 bidders & 0.432 & 0.646 & 0.518 & 99 \\
+7+ bidders & 0.400 & 0.100 & 0.160 & 20 \\
+\hline
+\textit{Macro avg} & 0.430 & 0.349 & 0.356 & 271 \\
+\textit{Accuracy} & \multicolumn{3}{c}{0.465} & 271 \\
+\hline
+\end{tabular}
+\end{table}
+
+%% ════════════════════════════════════════════════════════════════
+%% TABLE 9 — Monte Carlo cross-validation summary
+%% ════════════════════════════════════════════════════════════════
+\begin{table}[H]
+\centering
+\caption{Monte Carlo cross-validation results for tuned XGBoost (30~splits).}
+\label{tab:mccv_summary}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Statistic} & \textbf{Accuracy} & \textbf{Precision\textsubscript{M}} & \textbf{Recall\textsubscript{M}} & \textbf{F1\textsubscript{M}} \\
+\hline
+Mean  & 0.455 & 0.387 & 0.321 & 0.323 \\
+Std   & 0.027 & 0.057 & 0.028 & 0.036 \\
+Min   & 0.399 & 0.304 & 0.278 & 0.271 \\
+Max   & 0.509 & 0.523 & 0.395 & 0.410 \\
+\hline
+\end{tabular}
+\vspace{2pt}
+\\\footnotesize\textit{Note.} Number of selected features varied from 13 to 21 across splits (mean~$\approx$~17).
+\end{table}
